@@ -526,7 +526,9 @@ func (r *RuneBuffer) getBackspaceSequence() []byte {
 		sep[i] = true
 	}
 	var buf []byte
-	for i := len(r.buf); i > r.idx; i-- {
+	totalWidth := runes.WidthAll(r.buf)
+	cursorWidth := runes.WidthAll(r.buf[:r.idx])
+	for i := totalWidth; i > cursorWidth; i-- {
 		// move input to the left of one
 		buf = append(buf, '\b')
 		if sep[i] {
